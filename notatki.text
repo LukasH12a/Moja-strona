@@ -25,7 +25,7 @@ specyficzność:
 !important < style w znaczniku < znacznik w znaczniku semantyczntym < id < class < style.css < ogólne */
 span, do stylizacji
 sans-selif, brak ozdobien
-text-justify, decyduje, jak przeglądarka rozkłada odstępy podczas justowania. 
+text-jutify, coś robi 
 text-shadow 1px 1px 2px pink;
         offset-x offset-y rozmazany kolor
 list-style-position ma wartosc

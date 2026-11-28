@@ -1,0 +1,213 @@
+
+piny_swiatla_drogowe = {
+    1: [13,12,11], #czerwony, pomaranczowy, zielony
+    2: [ 8, 9,10], #czerwony, pomaranczowy, zielony
+    3: [ 5, 6, 7], #czerwony, pomaranczowy, zielony
+    4: [ 2, 3, 4], #czerwony, pomaranczowy, zielony
+}
+
+cars = [0, 0, 0, 0]
+ruch = [1, 1, 1, 1]
+
+time_orange = 2
+time_min_green = 6
+time_max_green = 28
+time_break = 5
+nadmiar_aut = 1 # zmienna ta mówi ile aut więcej musi być aby zakończyć i dać czerwone na obecnym pasie 
+
+max_car = 0
+next_max_car = 0
+max_cars_index = 0
+next_max_cars_index = 0
+wymagany = [False, 0]
+proces_index = None
+
+def loop_lamp():
+    global proces_index, max_cars_index, wymagany, max_car, next_max_car, next_max_cars_index
+    while True:
+        sleep(time_break)
+        for i in range(len(cars)):
+            if cars[i] >= max_car:
+                if ruch[i] <= 0: continue
+                else:
+                    next_max_car = max_car; next_max_cars_index = max_cars_index
+                    max_car = cars[i]; max_cars_index = i
+            if ruch[i] > 4:
+                if cars[i] <= 0:continue
+                else: wymagany = [True, i]
+            if wymagany[0] == True:
+                linia = wymagany[1]
+                proces_index = int(max_cars_index)
+                light(piny_swiatla_drogowe[linia+1])
+                wymagany = [False, 0]
+            elif cars[max_cars_index] == max_car:
+                print('tu')
+                print(ruch[max_cars_index])
+                if cars[max_cars_index] > 0:
+                    if ruch[max_cars_index] == 0:
+                        if cars[next_max_cars_index] == 0:
+                            print('----------')
+                            print('TU3')
+                            print('----------')
+                            proces_index = int(max_cars_index)
+                            light(piny_swiatla_drogowe[max_cars_index+1])
+                        else:
+                            print('----------')
+                            print('TU4')
+                            print('----------')
+                            proces_index = int(next_max_cars_index)
+                            light(piny_swiatla_drogowe[next_max_cars_index+1])
+                            
+                    else:
+                        if cars[max_cars_index] == cars[next_max_cars_index]:
+                            a = max_cars_index
+                            print('----------')
+                            print('TU1')
+                            print('----------')
+                            for i in range(len(cars)):
+                                if max_car == cars[i]:
+                                    print(ruch[a], ruch[i])
+                                    print(max_cars_index, i)
+                                    if ruch[a] < ruch[i]:
+                                        max_car = cars[i]
+                                        a = max_cars_index = i
+                                    print('----------')
+                                    print(ruch[a], ruch[i])
+                                    print(max_cars_index, i)
+                                    print('----------')
+                            proces_index = int(max_cars_index)
+                            light(piny_swiatla_drogowe[max_cars_index+1])
+                            a = 0
+                        else:
+                            print('----------')
+                            print('TU2')
+                            print('----------')
+                            proces_index = int(max_cars_index)
+                            light(piny_swiatla_drogowe[max_cars_index+1])
+                else:
+                    print('----------')
+                    print('tu1')
+                    print('----------')
+                    for i in range(len(cars)):
+                        print('----------')
+                        print('TU7')
+                        print('----------')
+                        if max_car == 0:
+                            if ruch[i] > ruch[max_cars_index]:
+                                max_car = cars[i]
+                                max_cars_index = i
+                                print('----------')
+                                print('TU9')
+                                print('----------')
+                                
+                            if cars[i] > max_car:
+                                next_max_car = max_car; next_max_cars_index = max_cars_index
+                                max_car = cars[i]; max_cars_index = i
+                        else:
+                            if cars[i] > max_car:
+                                next_max_car = max_car; next_max_cars_index = max_cars_index
+                                max_car = cars[i]; max_cars_index = i
+                        print('----------')
+                        print('TU8')
+                        print('----------')
+                    proces_index = int(max_cars_index)
+                    light(piny_swiatla_drogowe[max_cars_index+1])
+                    
+def samochody():
+    global cars, max_cars_index, max_car, proces_index, proces_index, nadmiar_aut, ruch
+    new_max_car = 0
+    for i in range(len(cars)):
+        if i == proces_index: continue
+        else:
+            if cars[i] > new_max_car:
+                if ruch[i] <= 0: continue
+                else: 
+                    new_max_car = cars[i]
+    print(f"{cars[max_cars_index]=}")
+    print(new_max_car)
+    if  new_max_car <= cars[max_cars_index]+nadmiar_aut: # 1 sposób
+        print('----------')
+        print('Tu1')
+        print('----------')
+    # if  new_max_car <= cars[proces_index]+cars[proces_index]//3: # 2 sposób
+        if cars[max_cars_index] == 0:
+            print('----------')
+            print('Tu2')
+            print('----------')
+            return True
+        else:
+            print('----------')
+            print('Tu3')
+            print('----------')
+            return False
+    else:
+        print('----------')
+        print('Tu4')
+        print('----------')
+        return True
+
+def light(i):
+    global proces_index, process, max_cars_index, max_car, ruch
+    s = 8
+    process = True
+    # wlaczam pomaranczowe
+    print('----------')
+    print('wlaczam pomaranczowe')
+    print('----------')
+    digitalWrite(i[1], HIGH)
+    digitalWrite(i[0], HIGH)
+    time.sleep(time_orange)
+    # wlaczam zielone
+    print('----------')
+    print('wlaczam zielone')
+    print('----------')  
+    digitalWrite(i[2], HIGH)
+    digitalWrite(i[0], LOW)
+    digitalWrite(i[1], LOW)
+    time.sleep(time_min_green)
+    while s <= time_max_green:
+        time.sleep(3)
+        ruch_wiekszy = samochody()
+        if ruch_wiekszy: break
+        else: s += 3
+    print('----------')
+    print(s)
+    print('----------')
+    # wlaczam pomaranczowe
+    print('----------')
+    print('wlaczam pomaranczowe')
+    print('----------')
+    digitalWrite(i[1], HIGH)
+    digitalWrite(i[2], LOW)
+    time.sleep(time_orange)
+    # wlaczam czerwone
+    print('----------')
+    print('wlaczam czerwone')
+    print('----------')
+    digitalWrite(i[0], HIGH)
+    digitalWrite(i[1], LOW)
+    time.sleep(time_break)
+    for i in range(len(ruch)):
+        ruch[i] += 1
+    proces_index = proces_index
+    ruch[proces_index] = 0
+    max_car = 0
+    max_cars_index = 0
+    proces_index = 0
+    print(proces_index)
+    print(cars)
+    print(ruch)
+
+def init():
+    for piny in piny_swiatla_drogowe.values():
+        for pin in piny:
+            pass
+            pinMode(pin, OUTPUT)
+        digitalWrite(piny[0], HIGH)
+        digitalWrite(piny[1], LOW)
+        digitalWrite(piny[2], LOW)
+
+    thread_lamp = Thread(target=loop_lamp)
+    thread_diagnostic = Thread(target=loop_diagnostic)
+    thread_lamp.start()
+    thread_diagnostic.start()

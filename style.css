@@ -1,0 +1,123 @@
+:root
+{
+    font-size: 20px; 
+    box-sizing: border-box;
+    --main_color: #0e0d0e;
+    --color_1: #f5f5dc;
+    --color_2: #222121;
+    --color_3: #491c1c;
+    --color_4: #851c1c;
+    /* suma szerokosci elementu (margin+padiing+border), co 
+    border-box = max, nie przekroczy, liczy w środku, max tyle ile width
+    content-box = liczenie, nie jest wliczane border do środka, wartosc domyslna*/
+}
+
+body
+{
+    background-color: var(--main_color) ;
+    color: var(--color_1);
+    margin: 0;
+    padding: 0;
+}
+
+a
+{
+    color: var(--color_1);
+    text-decoration: none;
+    font-size: 0.91rem;
+}
+
+header
+{
+    border: 2px solid bisque;
+}
+header > h1
+{
+    text-shadow: 3px 3px 2px #b119b1;
+    font-family: 'Bitcount Ink', serif;
+    display: flex;
+    justify-content: center;
+}
+header > nav > ul {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+header > nav > ul > li {
+    list-style-type: none;
+    line-height: 150%;
+    padding: 0.6%;
+    margin: 0.1%;
+}
+header > nav > ul > li > a {
+    color: var(--color_4);
+}
+header > nav > ul > li:hover {
+    background-color: #2e2b2b;
+}
+main 
+{
+    border-radius: 30px;
+    border: 3px solid var(--color_3);
+    background: linear-gradient(to left, var(--main_color), var(--color_2));
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 10px;
+    font-family: "Lato", sans-serif;
+    text-align: center;
+    padding: 15px;
+    margin-top: 5%;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+p {
+    font-size: 1.9em;
+    
+    padding-left: 5%;
+    padding-right: 5%;
+}
+h2 {
+    text-align: center;
+    font-size: 2em;
+}
+
+#linki_przydatne
+{
+    margin-top: 2%;
+    background-color: #141314;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+    font-size: 10px;
+    font-family: "Lato", sans-serif;
+    padding-top: 0.2%;
+    padding-bottom: 0.2%;
+    
+}
+.linki {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px;
+}
+.linki > li {
+    display: inline-flex;
+    text-align: center;
+    line-height: 180%;
+    padding: 0.6%;
+    border: 1px solid var(--color_3);
+    margin: 0.3%;
+    border-radius: 11px;
+}
+.linki > li:hover {
+    background-color: #292525;
+}
+.linki > li > a{
+    line-height: 150%;
+}

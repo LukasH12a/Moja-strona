@@ -1,41 +1,7 @@
-:root
-{
-    font-size: 15px; 
-    box-sizing: border-box;
-    /* suma szerokosci elementu (margin+padiing+border), co 
-    border-box = max, nie przekroczy, liczy w środku, max tyle ile width
-    content-box = liczenie, nie jest wliczane border do środka, wartosc domyslna*/
+body {
+    background-color: #131213;
+    color: #ffffff;
 }
-
-body
-{
-    background-color: #0e0d0e ;
-    color: beige;
-}
-
-a
-{
-    color: rgb(50, 182, 187);
-    text-decoration: none;
-    font-size: 1.1rem;
-}
-
-header
-{
-    border: 2px solid bisque;
-}
-header > h1
-{
-    text-shadow: 3px 3px 2px #b119b1;
-    font-family: 'Bitcount Ink', serif;
-}
-main 
-{
-    background-color: #363236;
-    font-size: 10px;
-    font-family: "Lato", sans-serif;
-}
-
 #paragraf_wiekszy p
 {
     font-size: 2rem;
@@ -132,4 +98,35 @@ list-style-type: unset;
 }
 .obrazek {
     margin: 10px;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1b1a1a;
+    color: #fff;
+    font-size: 17px;
+}
+
+strong {
+    display: block;
+}
+
+.span {
+    background-color: aqua;
+    color: darkblue;
+    width: 100px;
+    height: 100px;
+    border: 2px solid darkblue;
+    display: inline-block;
+    padding: 10px 20px;
+}
+
+h1 {
+    background-color: aqua;
+    color: darkblue;
+    width: 110px;
+    height: 100px;
+    border: 2px solid darkblue;
 }

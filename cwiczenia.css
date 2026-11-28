@@ -1,0 +1,21 @@
+body {
+    font-size: 30px;
+}
+main {
+    margin-left: 60px;
+}
+p {
+    font-weight: 500;
+    
+}
+#lista {
+    margin: 0;
+    padding: 0;
+}
+ul {
+    margin-top: 0;
+}
+figcaption {
+    float: left;
+    margin-right: 20px;
+}

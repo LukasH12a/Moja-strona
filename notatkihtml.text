@@ -5,3 +5,21 @@ id - może wystąpic tylko raz
 ładuje się szybciej, odrazu ingonruje style.css
 Można wpisać style w html w znaczniku najważniejsze, nie robi się tak, ale reszta będzie działać, nie można tak robić
 emmet - pdopowiada co pisac, zobacz funkcje jak cos robic
+
+<!-- elementy liniowe -->
+<!-- strong - pogrubia tekst, pokazuje że jest ważne, słowa klucze -->
+<!-- b - powiększa tekst, nie pokazuje że jest ważne, jest to mniej ważne -->
+<!-- em - kursywa, pokazuje że jest ważne, słowa klucze -->
+<!-- i - kursywa, nie pokazuje że jest ważne, jest to mniej ważne -->
+<!-- small - pomniejsza tekst, pokazuje że nie jest to ważne -->
+<!-- sub - indeks dolny -->
+<!-- sup - indeks górny -->
+<!-- cite - zapisujemy tu tytuły, np. Pan Tadeusz -->
+<!-- q - zapisujemy tu krótkie cytaty -->
+<!-- span - nic nie robi, ale może być znacznikiem stylistycznym poszczególnych elementów -->
+<!-- code - wyświetla na stronie z elementami liniowymi które nie są tu -->
+<!-- elementy blokowe -->
+<!-- blockquote - dłuższe wypowiedzi -->
+<!-- pre - wypisze dosłownie wszystko między tymi znacznikami -->
+<!-- hr - linia, pod adresem https://css-tricks.com są rodzaje linii -->
+<!-- figure - grupowanie obrazka z podpisem w figcaption -->
