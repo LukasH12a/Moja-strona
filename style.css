@@ -121,3 +121,123 @@ h2 {
 .linki > li > a{
     line-height: 150%;
 }
+
+#paragraf_wiekszy p
+{
+    font-size: 2rem;
+    color: #ff0021;
+}
+.paragraf_wiekszy
+{
+    font-size: 2em;
+}
+p{
+    font-size: 1rem;
+}
+header p 
+{
+    color: #363236;
+    font-size: 19px;
+}
+.paragraf_wiekszy > span{
+    color: #ff0021;
+    font-size: 1.2rem;
+}
+.tekst ~ span
+{
+    color: aqua;
+}
+.tekst2 + span
+{
+    color: #b119b1;
+}
+#chrupek
+{
+    color: green;
+}
+.pusta
+{
+    list-style-type: circle;
+}
+.kwadrat
+{
+    list-style-type: square;
+}
+nav ul{
+    list-style-type: none;
+}
+.numery
+{
+    list-style-type: upper-roman;
+}
+.alpha {
+    list-style-type: lower-alpha;
+}
+.obrazek 
+{
+    list-style-image: url(punkt.jpg);
+}
+.disc {
+    list-style-type: disc;
+}
+.decimal {
+    list-style-type: decimal;
+}
+.georgian {
+    list-style-type: georgian;
+}
+.trad-chinese-informal {
+    list-style-type: trad-chinese-informal;
+}
+.kannada {
+    list-style-type: kannada;
+}
+.str {
+    list-style-type: "-";
+}
+.custom {
+    list-style-type: custom-counter-style;
+}
+.inherit {
+    list-style-type: inherit;
+}
+.initial {
+list-style-type: initial;
+}
+.revert {
+list-style-type: revert;
+}
+.revert-layer {
+list-style-type: revert-layer;
+}
+.unset {
+list-style-type: unset;
+}
+.plik {
+    list-style-image: url(Znak.jpg);
+}
+.obrazek {
+    margin: 10px;
+}
+
+strong {
+    display: block;
+}
+
+.span {
+    background-color: aqua;
+    color: darkblue;
+    width: 100px;
+    height: 100px;
+    border: 2px solid darkblue;
+    display: inline-block;
+    padding: 10px 20px;
+}
+
+#hg {
+    background-color: aqua;
+    color: darkblue;
+    width: 110px;
+    height: 100px;
+    border: 2px solid darkblue;
+}
